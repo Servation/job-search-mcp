@@ -172,6 +172,13 @@ npm run harness      # work on the review UI without Claude Desktop (see harness
 npm run canary       # check every job source is still returning postings
 ```
 
+To try the role, seniority, location and URL filters without changing your board, run
+`npx tsx scripts/preview-us.ts "Software Engineer" "Austin, TX" 2` from a checkout with
+the dependencies installed. The arguments are the role, location and years of experience.
+Omit them to try a software engineer search anywhere in the US. The script reads the shared
+sample of 500 US jobs refreshed daily by The [Jobs API](https://thejobsapi.com/) and applies
+the filters locally. It needs no key, saved profile or Claude session.
+
 The server is stdio-only (`main.ts` → `server.ts`); the UI is a React app bundled to a single inlined
 HTML file (`src/mcp-app.tsx` → `dist/mcp-app.html`) that the server serves as a `ui://` resource.
 
